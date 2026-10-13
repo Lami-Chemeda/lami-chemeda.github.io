@@ -25,6 +25,7 @@ const PERSON_SCHEMA = {
   name: 'Lami Chemeda',
   jobTitle: 'Full-Stack Developer & ERP Developer',
   description:
+<<<<<<< HEAD
     'Full-stack developer and ERP specialist building scalable web, mobile, and enterprise solutions in Ethiopia.',
   url: 'https://lami-chemeda-github-io-75n7.vercel.app',
   sameAs: [
@@ -32,6 +33,18 @@ const PERSON_SCHEMA = {
     'https://www.linkedin.com/in/lami-chemeda'
   ],
   knowsAbout: [
+=======
+    'Full-stack developer and ERP specialist building scalable enterprise solutions. Creator of the Ethiopian Government Online Voting System.',
+  url: 'https://lami-chemeda-github-io-75n7.vercel.app',
+  sameAs: [
+    'https://github.com/Lami-Chemeda',
+    'https://github.com/Lami-Chemeda/Lami-Chemeda#readme',
+    'https://www.linkedin.com/in/lami-chemeda',
+    'https://ethiopian-government-online-voting.onrender.com/'
+  ],
+  knowsAbout: [
+    'Ethiopian Government Online Voting System',
+>>>>>>> bab4616 (feat(seo): add ethiopian voting system link, json-ld schema, and sitemap)
     'React Native',
     'ASP.NET',
     'Node.js',
@@ -48,24 +61,47 @@ const PERSON_SCHEMA = {
   }
 };
 
+<<<<<<< HEAD
+=======
+const SOFTWARE_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Ethiopian Government Online Voting System',
+  applicationCategory: 'GovernmentSecurityApplication',
+  operatingSystem: 'Web Browser',
+  url: 'https://ethiopian-government-online-voting.onrender.com/',
+  author: {
+    '@type': 'Person',
+    name: 'Lami Chemeda',
+    url: 'https://github.com/Lami-Chemeda'
+  },
+  description:
+    'A secure, high-concurrency nationwide supervisory and electronic voting system engineered for the Ethiopian Government by Lami Chemeda.'
+};
+
+>>>>>>> bab4616 (feat(seo): add ethiopian voting system link, json-ld schema, and sitemap)
 const ALL_PROJECTS = [
   {
     id: 'egovs-supervisor',
-    title: 'EGOVS Supervisor Panel',
+    title: 'Ethiopian Government Online Voting System (Supervisor Panel)',
     category: 'Enterprise & Gov',
     img: '/images/Screenshot 2026-03-16 101652.png',
     problem: 'The Ethiopian Government needed a secure, high-concurrency supervisory platform to monitor nationwide electronic voting stations in real time without data loss or tampering.',
     solution: 'Built a multi-tiered ASP.NET and MySQL backend architecture with real-time websocket updates, cryptographic data verification, and strict role-based supervisor controls.',
-    tech: ['ASP.NET', 'C#', 'MySQL', 'WebSockets', 'RBAC Security', 'Bootstrap']
+    tech: ['ASP.NET', 'C#', 'MySQL', 'WebSockets', 'RBAC Security', 'Bootstrap'],
+    demoUrl: 'https://ethiopian-government-online-voting.onrender.com/',
+    githubUrl: 'https://github.com/Lami-Chemeda'
   },
   {
     id: 'egovs-admin',
-    title: 'EGOVS Admin Dashboard',
+    title: 'Ethiopian Government Online Voting System (Admin Dashboard)',
     category: 'Enterprise & Gov',
     img: '/images/Screenshot 2026-03-16 100833.png',
     problem: 'Election administrators required a centralized analytics dashboard to generate audit logs, manage voter registries, and visualize regional voting distributions.',
     solution: 'Engineered a reactive dashboard featuring real-time graphical data aggregations, automated PDF audit reports, and encrypted administrative workflows.',
-    tech: ['ASP.NET Core', 'ADO.NET', 'Chart.js', 'SQL Server', 'Enterprise Security']
+    tech: ['ASP.NET Core', 'ADO.NET', 'Chart.js', 'SQL Server', 'Enterprise Security'],
+    demoUrl: 'https://ethiopian-government-online-voting.onrender.com/',
+    githubUrl: 'https://github.com/Lami-Chemeda'
   },
   {
     id: 'currency-app',
@@ -237,7 +273,11 @@ export default function Home() {
     <>
       <script
         type="application/ld+json"
+<<<<<<< HEAD
         dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_SCHEMA) }}
+=======
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([PERSON_SCHEMA, SOFTWARE_SCHEMA]) }}
+>>>>>>> bab4616 (feat(seo): add ethiopian voting system link, json-ld schema, and sitemap)
       />
 
       {/* EmailJS SDK */}
@@ -289,7 +329,26 @@ export default function Home() {
           {/* HOME SECTION */}
           <section id="home" className="section-card" data-section="home">
             <h2 className="section-title">✦ Digital Forge ✦</h2>
-            <p className="premium-text">Innovative full‑stack developer delivering <i>high-quality, scalable solutions</i> for clients. I develop robust real-world projects such as the <i>Ethiopian Government online voting system</i>, student registration systems, employee resume analyzers, and cross-platform mobile apps.</p>
+            <p className="premium-text">
+              Innovative full‑stack developer delivering <i>high-quality, scalable enterprise systems</i>. Creator of the{' '}
+              <a 
+                href="https://ethiopian-government-online-voting.onrender.com/" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                style={{ color: '#60A5FA', textDecoration: 'underline', fontWeight: '700' }}
+              >
+                Ethiopian Government Online Voting System
+              </a>{' '}
+              (deployed on Render), student registration systems, employee resume analyzers, and cross-platform mobile applications. Explore verified repositories and documentation on my{' '}
+              <a 
+                href="https://github.com/Lami-Chemeda" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                style={{ color: '#C084FC', textDecoration: 'underline', fontWeight: '700' }}
+              >
+                GitHub Profile &amp; README
+              </a>.
+            </p>
             
             {/* NEW INTERACTIVE TERMINAL FEATURE */}
             <DevTerminal />
@@ -314,6 +373,32 @@ export default function Home() {
                   <img src={p.img} alt={p.title} />
                   <div className="project-description"><strong style={{fontSize: '1.05rem', color: '#EDF2FF'}}>{p.title}</strong></div>
                   <div className="project-description-text">{p.problem.substring(0, 90)}...</div>
+                  {p.demoUrl && (
+                    <div style={{ marginTop: '0.5rem', marginBottom: '0.5rem' }}>
+                      <a
+                        href={p.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.35rem',
+                          background: 'rgba(16, 185, 129, 0.18)',
+                          color: '#34D399',
+                          border: '1px solid rgba(16, 185, 129, 0.45)',
+                          borderRadius: '6px',
+                          padding: '0.3rem 0.6rem',
+                          fontSize: '0.75rem',
+                          fontWeight: '600',
+                          textDecoration: 'none',
+                          boxShadow: '0 2px 8px rgba(16, 185, 129, 0.2)'
+                        }}
+                      >
+                        🚀 Live: {p.demoUrl.replace('https://', '').replace(/\/$/, '')} ↗
+                      </a>
+                    </div>
+                  )}
                   <div className="tech-stack-row">
                     {p.tech.slice(0, 3).map(t => <span key={t} className="tech-badge">{t}</span>)}
                   </div>
@@ -359,11 +444,11 @@ export default function Home() {
             <h3 style={{ margin: '1.5rem 0 0.8rem 0', color: '#C7D2FE' }}>⚙️ Technical skill</h3>
             <div className="skills">
               <div className="skill-item"><div className="skill-name"><span>React Native + Node.js</span><span>95%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '95%' }}></div></div></div>
-              <div className="skill-item"><div className="skill-name"><span>django</span><span>95%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '95%' }}></div></div></div>
-              <div className="skill-item"><div className="skill-name"><span>c#</span><span>95%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '95%' }}></div></div></div>
-              <div className="skill-item"><div className="skill-name"><span>mysql and mongo db</span><span>95%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '95%' }}></div></div></div>
-              <div className="skill-item"><div className="skill-name"><span>phyton</span><span>95%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '95%' }}></div></div></div>
-              <div className="skill-item"><div className="skill-name"><span>c++</span><span>95%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '95%' }}></div></div></div>
+              <div className="skill-item"><div className="skill-name"><span>Django</span><span>95%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '95%' }}></div></div></div>
+              <div className="skill-item"><div className="skill-name"><span>C#</span><span>95%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '95%' }}></div></div></div>
+              <div className="skill-item"><div className="skill-name"><span>MySQL & MongoDB</span><span>95%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '95%' }}></div></div></div>
+              <div className="skill-item"><div className="skill-name"><span>Python</span><span>95%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '95%' }}></div></div></div>
+              <div className="skill-item"><div className="skill-name"><span>C++</span><span>95%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '95%' }}></div></div></div>
               <div className="skill-item"><div className="skill-name"><span>Express.js</span><span>95%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '95%' }}></div></div></div>
               <div className="skill-item"><div className="skill-name"><span>JavaScript (ES6+)</span><span>100%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '100%' }}></div></div></div>
               <div className="skill-item"><div className="skill-name"><span>ASP.NET / ADO.NET</span><span>100%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '100%' }}></div></div></div>
@@ -406,6 +491,32 @@ export default function Home() {
                   <div className="project-description"><strong style={{fontSize: '1.05rem', color: '#EDF2FF'}}>{p.title}</strong></div>
                   <span style={{ fontSize: '0.75rem', color: '#93C5FD', display: 'block', margin: '4px 0' }}>[{p.category}]</span>
                   <div className="project-description-text">{p.problem.substring(0, 100)}...</div>
+                  {p.demoUrl && (
+                    <div style={{ marginTop: '0.5rem', marginBottom: '0.5rem' }}>
+                      <a
+                        href={p.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.35rem',
+                          background: 'rgba(16, 185, 129, 0.18)',
+                          color: '#34D399',
+                          border: '1px solid rgba(16, 185, 129, 0.45)',
+                          borderRadius: '6px',
+                          padding: '0.3rem 0.6rem',
+                          fontSize: '0.75rem',
+                          fontWeight: '600',
+                          textDecoration: 'none',
+                          boxShadow: '0 2px 8px rgba(16, 185, 129, 0.2)'
+                        }}
+                      >
+                        🚀 Live: {p.demoUrl.replace('https://', '').replace(/\/$/, '')} ↗
+                      </a>
+                    </div>
+                  )}
                   <div className="tech-stack-row">
                     {p.tech.slice(0, 4).map(t => <span key={t} className="tech-badge">{t}</span>)}
                   </div>
@@ -455,6 +566,11 @@ export default function Home() {
             <p className="premium-text"><span className="highlight-text">💬 Telegram:</span> @akkakeefanjiraadhedhuga</p>
             <div className="social-links">
               <a href="https://github.com/Lami-Chemeda" target="_blank" rel="noopener noreferrer">🐙 GitHub / Lami-Chemeda</a>
+<<<<<<< HEAD
+=======
+              <a href="https://github.com/Lami-Chemeda/Lami-Chemeda#readme" target="_blank" rel="noopener noreferrer">📖 GitHub Profile README</a>
+              <a href="https://ethiopian-government-online-voting.onrender.com/" target="_blank" rel="noopener noreferrer">🗳️ Ethiopian Online Voting (Live)</a>
+>>>>>>> bab4616 (feat(seo): add ethiopian voting system link, json-ld schema, and sitemap)
               <a href="https://lami-chemeda-github-io-75n7.vercel.app" target="_blank" rel="noopener noreferrer">🔗 Portfolio Website</a>
             </div>
             <h3 style={{ margin: '1.2rem 0 0.5rem 0' }}>✍️ Start a Project / Send Message</h3>
