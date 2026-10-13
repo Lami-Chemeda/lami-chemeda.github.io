@@ -50,6 +50,9 @@ export const metadata = {
       "Full-stack and ERP developer in Ethiopia. Creator of the Ethiopian Government Online Voting System. View GitHub profile, README, and live demo.",
     images: ["/images/graduate photo.jpg"],
   },
+  verification: {
+    google: "QhYDvWoXxFOTzppztipcAYW7Gkrdf1TB99Q2LkLcKtg",
+  },
 };
 
 export default function RootLayout({ children }) {
@@ -59,3 +62,4 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
+
