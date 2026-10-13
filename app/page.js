@@ -25,15 +25,6 @@ const PERSON_SCHEMA = {
   name: 'Lami Chemeda',
   jobTitle: 'Full-Stack Developer & ERP Developer',
   description:
-<<<<<<< HEAD
-    'Full-stack developer and ERP specialist building scalable web, mobile, and enterprise solutions in Ethiopia.',
-  url: 'https://lami-chemeda-github-io-75n7.vercel.app',
-  sameAs: [
-    'https://github.com/Lami-Chemeda',
-    'https://www.linkedin.com/in/lami-chemeda'
-  ],
-  knowsAbout: [
-=======
     'Full-stack developer and ERP specialist building scalable enterprise solutions. Creator of the Ethiopian Government Online Voting System.',
   url: 'https://lami-chemeda-github-io-75n7.vercel.app',
   sameAs: [
@@ -44,7 +35,6 @@ const PERSON_SCHEMA = {
   ],
   knowsAbout: [
     'Ethiopian Government Online Voting System',
->>>>>>> bab4616 (feat(seo): add ethiopian voting system link, json-ld schema, and sitemap)
     'React Native',
     'ASP.NET',
     'Node.js',
@@ -61,8 +51,6 @@ const PERSON_SCHEMA = {
   }
 };
 
-<<<<<<< HEAD
-=======
 const SOFTWARE_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -79,7 +67,6 @@ const SOFTWARE_SCHEMA = {
     'A secure, high-concurrency nationwide supervisory and electronic voting system engineered for the Ethiopian Government by Lami Chemeda.'
 };
 
->>>>>>> bab4616 (feat(seo): add ethiopian voting system link, json-ld schema, and sitemap)
 const ALL_PROJECTS = [
   {
     id: 'egovs-supervisor',
@@ -273,11 +260,7 @@ export default function Home() {
     <>
       <script
         type="application/ld+json"
-<<<<<<< HEAD
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_SCHEMA) }}
-=======
         dangerouslySetInnerHTML={{ __html: JSON.stringify([PERSON_SCHEMA, SOFTWARE_SCHEMA]) }}
->>>>>>> bab4616 (feat(seo): add ethiopian voting system link, json-ld schema, and sitemap)
       />
 
       {/* EmailJS SDK */}
@@ -566,11 +549,8 @@ export default function Home() {
             <p className="premium-text"><span className="highlight-text">💬 Telegram:</span> @akkakeefanjiraadhedhuga</p>
             <div className="social-links">
               <a href="https://github.com/Lami-Chemeda" target="_blank" rel="noopener noreferrer">🐙 GitHub / Lami-Chemeda</a>
-<<<<<<< HEAD
-=======
               <a href="https://github.com/Lami-Chemeda/Lami-Chemeda#readme" target="_blank" rel="noopener noreferrer">📖 GitHub Profile README</a>
               <a href="https://ethiopian-government-online-voting.onrender.com/" target="_blank" rel="noopener noreferrer">🗳️ Ethiopian Online Voting (Live)</a>
->>>>>>> bab4616 (feat(seo): add ethiopian voting system link, json-ld schema, and sitemap)
               <a href="https://lami-chemeda-github-io-75n7.vercel.app" target="_blank" rel="noopener noreferrer">🔗 Portfolio Website</a>
             </div>
             <h3 style={{ margin: '1.2rem 0 0.5rem 0' }}>✍️ Start a Project / Send Message</h3>
