@@ -144,6 +144,15 @@ const ALL_PROJECTS = [
   }
 ];
 
+const PROJECT_DIRECTORY = [
+  { title: 'Ethiopian Government Online Voting System', type: 'Enterprise & Government', description: 'A web platform for election administration, supervisory workflows, and voting operations.', tags: ['ASP.NET', 'C#', 'MySQL'], projectId: 'egovs-supervisor' },
+  { title: 'Student Registration System', type: 'Web Application', description: 'A web application concept for student registration and administration.', tags: ['Web application'], projectId: null },
+  { title: 'Employee Résumé Analyzer', type: 'AI & Data', description: 'A résumé analysis project exploring automated document review.', tags: ['Python', 'AI'], projectId: null },
+  { title: 'Fleet Management System', type: 'ERP & Business Systems', description: 'An Odoo-based project for fleet and vehicle management.', tags: ['Odoo', 'Python'], projectId: null },
+  { title: 'Currency Converter App', type: 'Mobile Application', description: 'A mobile currency conversion application built with React Native.', tags: ['React Native', 'Node.js'], projectId: 'currency-app' },
+  { title: 'Product Tracker', type: 'Backend & Data', description: 'A Python project for tracking products and related information.', tags: ['Python'], projectId: null }
+];
+
 export default function Home() {
   const [theme, setTheme] = useState(() =>
     typeof window !== 'undefined' && window.localStorage.getItem('portfolioTheme') === 'emerald'
@@ -355,7 +364,7 @@ export default function Home() {
 
             <h3 style={{ margin: '1.5rem 0 0.8rem 0', color: '#C7D2FE', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <span>🔥 Featured Builds</span>
-              <span style={{ fontSize: '0.75rem', color: '#60A5FA', fontWeight: 'normal' }}>Click any card for Case Study →</span>
+              <span style={{ fontSize: '0.75rem', color: '#60A5FA', fontWeight: 'normal' }}>Open a card for project details →</span>
             </h3>
             <div className="project-grid">
               {ALL_PROJECTS.slice(0, 5).map((p) => (
@@ -402,10 +411,10 @@ export default function Home() {
           <section id="about" className="section-card" data-section="about">
             <h2 className="section-title">📌 About the dev</h2>
             <p className="premium-text">I’m Lami Chemeda Kitila, a Software Developer and AI Engineer at OTech. My current work includes Odoo ERP modules for inventory, sales, procurement, HR, fleet, MRP, and other business operations.</p>
-            <div className="info-grid">
+          <div className="info-grid">
               <div className="info-card">
                 <div className="info-label">Name</div>
-                <div className="info-value">Lami Chemeda</div>
+                <div className="info-value">Lami Chemeda Kitila</div>
               </div>
               <div className="info-card">
                 <div className="info-label">Department</div>
@@ -432,21 +441,13 @@ export default function Home() {
               <div className="info-value">Inventory · Sales · Procurement · HR · Fleet · MRP</div>
               </div>
             </div>
-            <h3 style={{ margin: '1.5rem 0 0.8rem 0', color: '#C7D2FE' }}>⚙️ Technical skill</h3>
-            <div className="skills">
-              <div className="skill-item"><div className="skill-name"><span>React Native + Node.js</span><span>95%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '95%' }}></div></div></div>
-              <div className="skill-item"><div className="skill-name"><span>Django</span><span>95%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '95%' }}></div></div></div>
-              <div className="skill-item"><div className="skill-name"><span>C#</span><span>95%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '95%' }}></div></div></div>
-              <div className="skill-item"><div className="skill-name"><span>MySQL & MongoDB</span><span>95%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '95%' }}></div></div></div>
-              <div className="skill-item"><div className="skill-name"><span>Python</span><span>95%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '95%' }}></div></div></div>
-              <div className="skill-item"><div className="skill-name"><span>C++</span><span>95%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '95%' }}></div></div></div>
-              <div className="skill-item"><div className="skill-name"><span>Express.js</span><span>95%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '95%' }}></div></div></div>
-              <div className="skill-item"><div className="skill-name"><span>JavaScript (ES6+)</span><span>100%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '100%' }}></div></div></div>
-              <div className="skill-item"><div className="skill-name"><span>ASP.NET / ADO.NET</span><span>100%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '100%' }}></div></div></div>
-              <div className="skill-item"><div className="skill-name"><span>PHP (Web)</span><span>100%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '100%' }}></div></div></div>
-              <div className="skill-item"><div className="skill-name"><span>React.js</span><span>100%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '100%' }}></div></div></div>
-              <div className="skill-item"><div className="skill-name"><span>Java / Android</span><span>100%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '100%' }}></div></div></div>
-              <div className="skill-item"><div className="skill-name"><span>HTML5/CSS3/Tailwind</span><span>100%</span></div><div className="progress-bg"><div className="progress-fill" style={{ width: '100%' }}></div></div></div>
+            <h3 className="portfolio-subheading">⚙️ Technologies &amp; Tools</h3>
+            <div className="technology-groups">
+              <div className="technology-group"><h4>Languages</h4><div className="technology-list">{['Python', 'JavaScript', 'C#', 'Java', 'C++', 'PHP', 'SQL'].map(item => <span key={item}>{item}</span>)}</div></div>
+              <div className="technology-group"><h4>Backend &amp; ERP</h4><div className="technology-list">{['Odoo', 'ASP.NET Core', 'Node.js', 'Express.js', 'Django', 'REST APIs'].map(item => <span key={item}>{item}</span>)}</div></div>
+              <div className="technology-group"><h4>Frontend &amp; Mobile</h4><div className="technology-list">{['React', 'React Native', 'HTML', 'CSS', 'Tailwind CSS'].map(item => <span key={item}>{item}</span>)}</div></div>
+              <div className="technology-group"><h4>Databases</h4><div className="technology-list">{['MySQL', 'PostgreSQL', 'MongoDB', 'SQL Server'].map(item => <span key={item}>{item}</span>)}</div></div>
+              <div className="technology-group"><h4>Areas of work</h4><div className="technology-list">{['AI Engineering', 'Backend & APIs', 'Business Systems', 'Data & Databases'].map(item => <span key={item}>{item}</span>)}</div></div>
             </div>
             <em>🏅 International certifications: Udacity (Programming, Data Analysis, Android Dev)</em>
           </section>
@@ -455,6 +456,19 @@ export default function Home() {
           <section id="portfolio" className="section-card" data-section="portfolio">
             <h2 className="section-title">📂 Live Projects & Case Studies</h2>
             <p className="premium-text" style={{ marginBottom: '1rem' }}><i>Real-world solutions — from government voting platforms to fintech mobile tools.</i></p>
+
+            <div className="project-directory">
+              <div className="directory-heading"><h3>Project directory</h3><span>{PROJECT_DIRECTORY.length} projects</span></div>
+              <div className="directory-grid">{PROJECT_DIRECTORY.map((project) => {
+                const linkedProject = ALL_PROJECTS.find((item) => item.id === project.projectId);
+                return <article className="directory-card" key={project.title}>
+                  <div className="directory-card-top"><span className="directory-icon">{project.type.includes('ERP') ? '⚙️' : project.type.includes('Mobile') ? '📱' : project.type.includes('AI') ? '🧠' : '▣'}</span><span className="directory-type">{project.type}</span></div>
+                  <h4>{project.title}</h4><p>{project.description}</p>
+                  <div className="technology-list">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+                  {linkedProject ? <button type="button" className="directory-action" onClick={() => setSelectedProject(linkedProject)}>View project details <span>↗</span></button> : <span className="directory-action directory-note">Project summary</span>}
+                </article>;
+              })}</div>
+            </div>
             
             {/* Filter Tabs */}
             <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
@@ -544,9 +558,9 @@ export default function Home() {
             <p><span className="highlight-text">🧠 Core Stack:</span> Java, JavaScript, React Native, Node.js, ASP.NET, PHP, Python, MySQL</p>
             <p><span className="highlight-text">📜 Certifications:</span> Programming Fundamentals • Data Analysis • Android Dev (Udacity)</p>
             <div className="project-grid">
-              <div className="project-card"><img src="/images/Screenshot 2025-02-12 085712.png" alt="android cert" /><div className="project-description">Android Developer</div><a href="#" className="project-link">View cert</a></div>
-              <div className="project-card"><img src="/images/Screenshot 2025-02-12 085754.png" alt="prog cert" /><div className="project-description">Programming</div><a href="#" className="project-link">View cert</a></div>
-              <div className="project-card"><img src="/images/Screenshot 2025-02-12 085734.png" alt="data cert" /><div className="project-description">Data Analysis</div><a href="#" className="project-link">View cert</a></div>
+              <div className="project-card"><img src="/images/Screenshot 2025-02-12 085712.png" alt="Udacity Android Developer certificate" /><div className="project-description">Android Developer</div><span className="project-link">Udacity certificate</span></div>
+              <div className="project-card"><img src="/images/Screenshot 2025-02-12 085754.png" alt="Udacity Programming certificate" /><div className="project-description">Programming</div><span className="project-link">Udacity certificate</span></div>
+              <div className="project-card"><img src="/images/Screenshot 2025-02-12 085734.png" alt="Udacity Data Analysis certificate" /><div className="project-description">Data Analysis</div><span className="project-link">Udacity certificate</span></div>
             </div>
           </section>
 
