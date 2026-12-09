@@ -4,7 +4,7 @@ import { useState } from 'react';
 export default function DevTerminal() {
   const [input, setInput] = useState('');
   const [history, setHistory] = useState([
-    { type: 'output', text: 'Welcome to Lami Chemeda Interactive Terminal v2.5' },
+    { type: 'output', text: 'Welcome to Lami Chemeda Kitila Interactive Terminal v2.5' },
     { type: 'output', text: 'Type "help" or click any command below to start exploring!' }
   ]);
 
@@ -26,13 +26,13 @@ export default function DevTerminal() {
         response = 'Available commands: [skills] [experience] [hire] [contact] [clear]';
         break;
       case 'skills':
-        response = '⚡ Core Skills: React Native (95%), ASP.NET (100%), Node.js (95%), Python (95%), Java/Android (100%), MySQL/MongoDB (95%).';
+        response = '⚡ Focus areas: Odoo ERP, software development, AI engineering, React Native, ASP.NET, Node.js, Python, and databases.';
         break;
       case 'experience':
-        response = '💼 Full-Stack Developer at MAU (since September 20, 2024) & ERP Developer @ OTech (September 20, 2025 - Present). Flagship: Ethiopian Government Online Voting System (Live: https://ethiopian-government-online-voting.onrender.com/). GitHub: https://github.com/Lami-Chemeda';
+        response = '💼 Software Developer & AI Engineer at OTech, working across Odoo ERP modules including inventory, sales, procurement, HR, fleet, and MRP. GitHub: https://github.com/Lami-Chemeda';
         break;
       case 'hire':
-        response = '🟢 3 Reasons to Hire Lami: 1) Proven Track Record with Nationwide Enterprise Apps. 2) Clean Architecture & Fast Delivery. 3) 100% Client Satisfaction.';
+        response = '🟢 I build software, contribute to Odoo ERP business workflows, and work in AI engineering. Contact: lami28807@gmail.com';
         break;
       case 'contact':
         response = '📧 Email: lami28807@gmail.com | 📞 Phone: +251 920939012 | 💬 Telegram: @akkakeefanjiraadhedhuga';

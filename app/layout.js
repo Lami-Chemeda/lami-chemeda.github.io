@@ -3,20 +3,22 @@ import "./globals.css";
 export const metadata = {
   metadataBase: new URL("https://lami-chemeda-github-io-75n7.vercel.app"),
   title: {
-    default: "Lami Chemeda | Full-Stack & ERP Developer | Ethiopian Government Online Voting System",
-    template: "%s | Lami Chemeda",
+    default: "Lami Chemeda Kitila | Software Developer & AI Engineer",
+    template: "%s | Lami Chemeda Kitila",
   },
   description:
-    "Official portfolio and engineering projects of Lami Chemeda, Full-Stack and ERP Developer. Creator of the Ethiopian Government Online Voting System (live demo: https://ethiopian-government-online-voting.onrender.com/). Explore verified GitHub repositories, profile README, and enterprise solutions.",
+    "Portfolio of Lami Chemeda Kitila, software developer and AI engineer at OTech, working on Odoo ERP modules including inventory, sales, procurement, HR, fleet, and MRP.",
   keywords: [
-    "Lami Chemeda",
+    "Lami Chemeda Kitila",
     "Lami Chemeda GitHub",
     "Lami Chemeda README",
     "Lami Chemeda portfolio",
     "Ethiopian Government Online Voting System",
     "Ethiopian Government Online Voting System Lami Chemeda",
     "ethiopian government online voting onrender",
-    "Full-Stack Developer Ethiopia",
+    "Software Developer Ethiopia",
+    "AI Engineer Ethiopia",
+    "Odoo ERP Developer",
     "ERP Developer Ethiopia",
     "Lami Chemeda OTech",
     "React Native Developer",
@@ -28,9 +30,9 @@ export const metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Lami Chemeda | Full-Stack Developer & Ethiopian Government Online Voting System",
+    title: "Lami Chemeda Kitila | Software Developer & AI Engineer",
     description:
-      "Explore enterprise platforms and GitHub projects by Lami Chemeda, including the live Ethiopian Government Online Voting System (https://ethiopian-government-online-voting.onrender.com/).",
+      "Software developer and AI engineer at OTech, working across Odoo ERP and business workflows.",
     url: "https://lami-chemeda-github-io-75n7.vercel.app",
     siteName: "Lami Chemeda Portfolio",
     type: "website",
@@ -39,15 +41,15 @@ export const metadata = {
         url: "/images/graduate photo.jpg",
         width: 1200,
         height: 630,
-        alt: "Lami Chemeda - Full-Stack Developer & ERP Specialist",
+        alt: "Lami Chemeda Kitila - Software Developer and AI Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lami Chemeda | Full-Stack Developer & Ethiopian Government Online Voting System",
+    title: "Lami Chemeda Kitila | Software Developer & AI Engineer",
     description:
-      "Full-stack and ERP developer in Ethiopia. Creator of the Ethiopian Government Online Voting System. View GitHub profile, README, and live demo.",
+      "Software developer and AI engineer at OTech, working on Odoo ERP and business software.",
     images: ["/images/graduate photo.jpg"],
   },
   verification: {
