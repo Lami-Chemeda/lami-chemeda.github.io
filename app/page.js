@@ -153,10 +153,121 @@ const PROJECT_DIRECTORY = [
   { title: 'Product Tracker', type: 'Backend & Data', description: 'A Python project for tracking products and related information.', tags: ['Python'], projectId: null }
 ];
 
+const CHAT_SUGGESTIONS = ['What does Lami work on?', 'Tell me about the voting system', 'What technologies does he use?', 'How can I contact Lami?'];
+
+function normalizeChatText(value) {
+  return value.toLowerCase().replace(/[^a-z0-9@.+\s]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function answerProjectQuestion(query) {
+  const matches = ALL_PROJECTS.map((project) => {
+    const title = normalizeChatText(project.title);
+    const titleTerms = title.split(' ').filter((term) => term.length > 3);
+    const aliasMatch =
+      (query.includes('voting') && project.id.startsWith('egovs')) ||
+      (query.includes('currency') && project.id === 'currency-app') ||
+      (query.includes('calculator') && project.id === 'rn-calc') ||
+      (query.includes('authentication') && project.id === 'aspnet-login') ||
+      (query.includes('employee system') && project.id === 'java-employee');
+    const termMatches = titleTerms.filter((term) => query.includes(term));
+    return { project, score: title && query.includes(title) ? 100 + title.length : aliasMatch ? 80 : termMatches.length * 10 };
+  }).filter((match) => match.score > 0).sort((a, b) => b.score - a.score).map((match) => match.project);
+  if (!matches.length) return null;
+
+  const asksProblem = /\b(problem|challenge|why|need|needed)\b/.test(query);
+  const asksSolution = /\b(solution|how did|how was|built|approach|implemented)\b/.test(query);
+  const asksTech = /\b(technology|technologies|tech|stack|language|tool|framework|database)\b/.test(query);
+  const asksLink = /\b(link|demo|live|source|code|github|repository)\b/.test(query);
+  const project = matches[0];
+
+  if (/\b(list|all|which|what)\b/.test(query) && matches.length > 1) {
+    return `Matching projects: ${matches.map((item) => item.title).join('; ')}.`;
+  }
+  if (asksProblem) return `${project.title}: ${project.problem}`;
+  if (asksSolution) return `${project.title}: ${project.solution}`;
+  if (asksTech) return `${project.title} uses ${project.tech.join(', ')}.`;
+  if (asksLink) {
+    const links = [project.demoUrl && `Live demo: ${project.demoUrl}`, project.githubUrl && `Code/profile: ${project.githubUrl}`].filter(Boolean);
+    return links.length ? links.join(' ') : `The portfolio does not list a public demo or repository link for ${project.title}.`;
+  }
+  return `${project.title} (${project.category}). ${project.problem} ${project.solution} Technologies: ${project.tech.join(', ')}.`;
+}
+
+function getPortfolioAnswer(question) {
+  const query = normalizeChatText(question);
+  const projectAnswer = answerProjectQuestion(query);
+  if (projectAnswer) return projectAnswer;
+
+  if (/\b(are you|who are you|who is lami|introduce yourself|your name|about lami)\b/.test(query) || /\bwho\s+(is|are)\s+lami\b/.test(query)) {
+    return 'Lami Chemeda Kitila is a Software Developer and AI Engineer at OTech. His portfolio highlights Odoo ERP, AI engineering, full-stack software, web, and mobile projects.';
+  }
+  if (/\b(where|which|what)\b.*\b(graduate|graduated|study|studied|education|university|college|school)\b/.test(query) || /\b(graduate|graduated|studied|education|university|college)\b/.test(query)) {
+    return 'The portfolio lists a BSc in Information Technology from MAU University. It does not spell out the university’s full name.';
+  }
+  if (/\b(cgpa|gpa|grade|academic score|exit exam|exam score)\b/.test(query)) {
+    return 'The About section lists a CGPA of 3.86 and an exit exam score of 68/100.';
+  }
+  if (/\b(age|how old|sex|gender|location|live|from)\b/.test(query)) {
+    return 'The profile lists Addis Ababa, Ethiopia as Lami’s location and lists his age as 24.';
+  }
+  if (/\b(what|which|where|when|who|how)\b/.test(query) && /\b(doing|work|working|job|company|employer|now|currently)\b/.test(query) || /\b(otech|odoo|erp|inventory|sales|procurement|fleet|mrp|human resources|\bhr\b)\b/.test(query)) {
+    return 'Lami is a Software Developer and AI Engineer at OTech. He works with Odoo modules including inventory, sales, procurement, HR, fleet, MRP, and other Odoo modules.';
+  }
+  if (/\b(contact|email|phone|reach|hire|telegram|linkedin|github)\b/.test(query)) {
+    return 'Contact Lami at lami28807@gmail.com, +251 920 939 012, or +251 983 664 549. Telegram: @akkakeefanjiraadhedhuga. GitHub: https://github.com/Lami-Chemeda. LinkedIn: https://www.linkedin.com/in/lami-chemeda.';
+  }
+  if (/\b(project|projects|portfolio|work|build|voting|mobile|currency|student|fleet|resume analyzer|product tracker)\b/.test(query)) {
+    return `The portfolio lists these projects: ${[...ALL_PROJECTS.map((project) => project.title), ...PROJECT_DIRECTORY.filter((project) => !project.projectId).map((project) => project.title)].join('; ')}. Ask about a specific project for its details.`;
+  }
+  if (/\b(skill|technology|technologies|stack|language|tool|backend|frontend|database|ai)\b/.test(query)) {
+    return 'Technologies listed include Python, JavaScript, C#, Java, C++, PHP, SQL, Odoo, ASP.NET Core, Node.js, Express.js, Django, REST APIs, React, React Native, HTML, CSS, Tailwind CSS, MySQL, PostgreSQL, MongoDB, and SQL Server. Areas include AI engineering, backend/API development, business systems, and data/database work.';
+  }
+  if (/\b(cert|certificate|certification|udacity)\b/.test(query)) {
+    return 'The portfolio lists Udacity certificates in Android Development, Programming, and Data Analysis.';
+  }
+  if (/\b(experience|career|resume|résumé|employment|otech company)\b/.test(query)) {
+    return 'The résumé lists Software Developer & AI Engineer at OTech Engineering and Solution Company, starting September 20, 2025, working on Odoo ERP modules and software/AI engineering. It also lists university project development at MAU University.';
+  }
+  if (/\b(analytics|visitor|visitors|tracking|globe)\b/.test(query)) {
+    return 'The portfolio includes a global visitor map and says detailed backend analytics are monitored through Google Analytics.';
+  }
+  if (/\b(theme|color|design|responsive|mobile view|phone)\b/.test(query)) {
+    return 'The portfolio supports desktop and mobile layouts and has Midnight, Terminal, and Graphite themes. Use the theme control in the top navigation to cycle through them.';
+  }
+  return 'I couldn’t match that question to a detail in the portfolio. Try asking about a project, OTech/Odoo work, technologies, education, certificates, experience, or contact details.';
+}
+
+function PortfolioChatbot() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [question, setQuestion] = useState('');
+  const [messages, setMessages] = useState([
+    { role: 'assistant', text: 'Hi! I’m Lami’s portfolio assistant. Ask me about his work, projects, technologies, or how to get in touch.' }
+  ]);
+
+  const askQuestion = (prompt) => {
+    const text = (prompt || question).trim();
+    if (!text) return;
+    setMessages((current) => [...current, { role: 'user', text }, { role: 'assistant', text: getPortfolioAnswer(text) }]);
+    setQuestion('');
+  };
+
+  return (
+    <div className="chatbot-root">
+      {isOpen && <section className="chatbot-panel" aria-label="Portfolio assistant" aria-live="polite">
+        <div className="chatbot-header"><div><strong>Portfolio assistant</strong><span>Answers about Lami’s work</span></div><button type="button" onClick={() => setIsOpen(false)} aria-label="Close chat">×</button></div>
+        <div className="chatbot-messages">{messages.map((message, index) => <p className={`chat-message ${message.role}`} key={`${index}-${message.role}`}>{message.text}</p>)}</div>
+        {messages.length === 1 && <div className="chatbot-suggestions">{CHAT_SUGGESTIONS.map((suggestion) => <button type="button" key={suggestion} onClick={() => askQuestion(suggestion)}>{suggestion}</button>)}</div>}
+        <form className="chatbot-form" onSubmit={(event) => { event.preventDefault(); askQuestion(); }}><input value={question} onChange={(event) => setQuestion(event.target.value)} placeholder="Ask about projects or experience…" aria-label="Your question"/><button type="submit" aria-label="Send message">Send</button></form>
+      </section>}
+      <button type="button" className="chatbot-launcher" onClick={() => setIsOpen((open) => !open)} aria-expanded={isOpen} aria-label={isOpen ? 'Close portfolio assistant' : 'Open portfolio assistant'}><span aria-hidden="true">{isOpen ? '×' : '✦'}</span>{!isOpen && <span className="chatbot-launcher-label">Ask me</span>}</button>
+    </div>
+  );
+}
+
 export default function Home() {
   const [theme, setTheme] = useState(() =>
-    typeof window !== 'undefined' && window.localStorage.getItem('portfolioTheme') === 'emerald'
-      ? 'emerald'
+    typeof window !== 'undefined' && ['terminal', 'graphite'].includes(window.localStorage.getItem('portfolioTheme'))
+      ? window.localStorage.getItem('portfolioTheme')
       : 'midnight'
   );
   const [successMsg, setSuccessMsg] = useState(false);
@@ -208,22 +319,21 @@ export default function Home() {
     window.addEventListener('scroll', updateActiveSectionOnScroll);
     updateActiveSectionOnScroll();
 
-    // 3. Theme Check
+    // 3. Restore the selected portfolio theme.
     const savedTheme = localStorage.getItem('portfolioTheme');
-    if (savedTheme === 'emerald') document.body.classList.add('theme-emerald');
+    document.body.classList.toggle('theme-terminal', savedTheme === 'terminal');
+    document.body.classList.toggle('theme-graphite', savedTheme === 'graphite');
 
     return () => window.removeEventListener('scroll', updateActiveSectionOnScroll);
   }, []);
 
   const toggleTheme = () => {
-    const newTheme = theme === 'midnight' ? 'emerald' : 'midnight';
+    const themes = ['midnight', 'terminal', 'graphite'];
+    const newTheme = themes[(themes.indexOf(theme) + 1) % themes.length];
     setTheme(newTheme);
     localStorage.setItem('portfolioTheme', newTheme);
-    if (newTheme === 'emerald') {
-      document.body.classList.add('theme-emerald');
-    } else {
-      document.body.classList.remove('theme-emerald');
-    }
+    document.body.classList.toggle('theme-terminal', newTheme === 'terminal');
+    document.body.classList.toggle('theme-graphite', newTheme === 'graphite');
   };
 
   const handleContactSubmit = async (e) => {
@@ -303,7 +413,7 @@ export default function Home() {
             <a href="#resume" className="nav-link" data-section="resume">📄 RESUME</a>
             <a href="#contact" className="nav-link" data-section="contact">📬 CONTACT</a>
             <a href="#download" onClick={handleDownloadCV} className="nav-link" style={{ background: 'linear-gradient(95deg, #2563EB, #7C3AED)', color: '#fff', border: 'none', boxShadow: '0 0 12px rgba(124, 58, 237, 0.5)' }}>📥 CV (PDF)</a>
-            <button id="themeToggle" className="nav-link" onClick={toggleTheme} style={{ cursor: 'pointer', border: '1px solid #34d399', background: 'rgba(16, 185, 129, 0.1)' }}>🎨 THEME</button>
+            <button id="themeToggle" className="nav-link theme-toggle" onClick={toggleTheme} aria-label={`Switch theme from ${theme}`} title="Cycle portfolio themes">◐ {theme.toUpperCase()}</button>
           </nav>
         </div>
       </header>
@@ -626,6 +736,7 @@ export default function Home() {
       <footer>
         <p>© {new Date().getFullYear()} Lami Chemeda Kitila — Software Developer &amp; AI Engineer @ OTech</p>
       </footer>
+      <PortfolioChatbot />
     </>
   );
 }
