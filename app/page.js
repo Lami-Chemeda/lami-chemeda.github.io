@@ -472,49 +472,6 @@ export default function Home() {
               </ul>
             </div>
 
-            <h3 style={{ margin: '1.5rem 0 0.8rem 0', color: '#C7D2FE', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <span>🔥 Featured Builds</span>
-              <span style={{ fontSize: '0.75rem', color: '#60A5FA', fontWeight: 'normal' }}>Open a card for project details →</span>
-            </h3>
-            <div className="project-grid">
-              {ALL_PROJECTS.slice(0, 5).map((p) => (
-                <div key={p.id} className="project-card" onClick={() => setSelectedProject(p)} style={{ cursor: 'pointer' }}>
-                  <img src={p.img} alt={p.title} />
-                  <div className="project-description"><strong style={{fontSize: '1.05rem', color: '#EDF2FF'}}>{p.title}</strong></div>
-                  <div className="project-description-text">{p.problem.substring(0, 90)}...</div>
-                  {p.demoUrl && (
-                    <div style={{ marginTop: '0.5rem', marginBottom: '0.5rem' }}>
-                      <a
-                        href={p.demoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '0.35rem',
-                          background: 'rgba(16, 185, 129, 0.18)',
-                          color: '#34D399',
-                          border: '1px solid rgba(16, 185, 129, 0.45)',
-                          borderRadius: '6px',
-                          padding: '0.3rem 0.6rem',
-                          fontSize: '0.75rem',
-                          fontWeight: '600',
-                          textDecoration: 'none',
-                          boxShadow: '0 2px 8px rgba(16, 185, 129, 0.2)'
-                        }}
-                      >
-                        🚀 Live: {p.demoUrl.replace('https://', '').replace(/\/$/, '')} ↗
-                      </a>
-                    </div>
-                  )}
-                  <div className="tech-stack-row">
-                    {p.tech.slice(0, 3).map(t => <span key={t} className="tech-badge">{t}</span>)}
-                  </div>
-                  <span className="project-link" style={{marginTop: 'auto'}}>📖 Read Case Study →</span>
-                </div>
-              ))}
-            </div>
           </section>
 
           {/* ABOUT SECTION */}
