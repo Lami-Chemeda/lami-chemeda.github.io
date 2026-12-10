@@ -285,7 +285,9 @@ export default function Home() {
           body: JSON.stringify({
             ip: data.ip,
             country: data.country_name,
-            city: data.city
+            city: data.city,
+            page: window.location.pathname,
+            referrer: document.referrer || 'Direct'
           })
         });
       })

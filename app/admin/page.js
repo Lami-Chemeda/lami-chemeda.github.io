@@ -1,4 +1,5 @@
 import { getVisitors, getMessages } from '@/lib/db';
+import { revalidatePath } from 'next/cache';
 import './admin.css';
 
 export const dynamic = 'force-dynamic';
@@ -6,6 +7,15 @@ export const dynamic = 'force-dynamic';
 export default async function AdminDashboard() {
   const visitors = await getVisitors();
   const messages = await getMessages();
+
+  async function removeVisitor(formData) {
+    'use server';
+    const { deleteVisitor } = await import('@/lib/db');
+    const visitorId = formData.get('visitorId');
+    if (typeof visitorId !== 'string' || !visitorId) return;
+    await deleteVisitor(visitorId);
+    revalidatePath('/admin');
+  }
 
   return (
     <div className="admin-container">
@@ -24,6 +34,10 @@ export default async function AdminDashboard() {
                   <th>Time</th>
                   <th>IP Address</th>
                   <th>Location</th>
+                  <th>Page</th>
+                  <th>Referrer</th>
+                  <th>Browser / Device</th>
+                  <th>Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -33,11 +47,20 @@ export default async function AdminDashboard() {
                       <td>{new Date(v.visited_at).toLocaleString()}</td>
                       <td>{v.ip}</td>
                       <td>{v.city}, {v.country}</td>
+                      <td>{v.page || 'Unknown'}</td>
+                      <td>{v.referrer || 'Direct'}</td>
+                      <td className="visitor-user-agent">{v.user_agent || 'Unknown'}</td>
+                      <td>
+                        <form action={removeVisitor}>
+                          <input type="hidden" name="visitorId" value={v.id} />
+                          <button className="delete-visitor-button" type="submit">Delete</button>
+                        </form>
+                      </td>
                     </tr>
                   ))
                 ) : (
                   <tr>
-                    <td colSpan="3">No visitors logged yet.</td>
+                    <td colSpan="7">No visitors logged yet.</td>
                   </tr>
                 )}
               </tbody>

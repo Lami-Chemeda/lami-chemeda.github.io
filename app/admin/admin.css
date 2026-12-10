@@ -60,6 +60,28 @@ tr:hover {
   background: rgba(59, 130, 246, 0.05);
 }
 
+.delete-visitor-button {
+  border: 1px solid #F87171;
+  border-radius: 6px;
+  padding: 0.4rem 0.7rem;
+  background: rgba(239, 68, 68, 0.12);
+  color: #FCA5A5;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.delete-visitor-button:hover {
+  background: rgba(239, 68, 68, 0.25);
+}
+
+.visitor-user-agent {
+  max-width: 320px;
+  overflow-wrap: anywhere;
+  color: #94A3B8;
+  font-size: 0.8rem;
+}
+
 .messages-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
