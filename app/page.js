@@ -406,7 +406,8 @@ export default function Home() {
       <header>
         <div className="header-container">
           <div className="logo">
-            <h1>⚡ LAMI CHEMEDA KITILA • SOFTWARE DEVELOPER &amp; AI ENGINEER</h1>
+            <h1>⚡ Lami Chemeda Kitila</h1>
+            <p className="logo-subtitle">Software Developer <span aria-hidden="true">·</span> AI Engineer</p>
           </div>
           <nav id="navbar">
             <a href="#home" className="nav-link" data-section="home">🏠 HOME</a>
@@ -460,6 +461,11 @@ export default function Home() {
                 GitHub Profile &amp; README
               </a>.
             </p>
+
+            <div className="hero-actions" aria-label="Portfolio shortcuts">
+              <a className="hero-action hero-action-primary" href="#portfolio">Explore my projects <span aria-hidden="true">↗</span></a>
+              <a className="hero-action hero-action-secondary" href="#contact">Get in touch</a>
+            </div>
             
             {/* NEW INTERACTIVE TERMINAL FEATURE */}
             <DevTerminal />
