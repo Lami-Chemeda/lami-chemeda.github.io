@@ -232,7 +232,7 @@ function getPortfolioAnswer(question) {
     return 'The portfolio includes a global visitor map and says detailed backend analytics are monitored through Google Analytics.';
   }
   if (/\b(theme|color|design|responsive|mobile view|phone)\b/.test(query)) {
-    return 'The portfolio supports desktop and mobile layouts and has Midnight, Terminal, and Graphite themes. Use the theme control in the top navigation to cycle through them.';
+    return 'The portfolio supports desktop and mobile layouts and has two themes: Light and Midnight. Use the theme control in the top navigation to switch between them.';
   }
   return 'I couldn’t match that question to a detail in the portfolio. Try asking about a project, OTech/Odoo work, technologies, education, certificates, experience, or contact details.';
 }
@@ -265,11 +265,9 @@ function PortfolioChatbot() {
 }
 
 export default function Home() {
-  const [theme, setTheme] = useState(() =>
-    typeof window !== 'undefined' && ['terminal', 'graphite'].includes(window.localStorage.getItem('portfolioTheme'))
-      ? window.localStorage.getItem('portfolioTheme')
-      : 'midnight'
-  );
+  // Keep the first client render identical to the server-rendered HTML.
+  // The saved preference is restored in the effect after hydration.
+  const [theme, setTheme] = useState('light');
   const [successMsg, setSuccessMsg] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
   const [filterCategory, setFilterCategory] = useState('All');
@@ -323,19 +321,23 @@ export default function Home() {
 
     // 3. Restore the selected portfolio theme.
     const savedTheme = localStorage.getItem('portfolioTheme');
-    document.body.classList.toggle('theme-terminal', savedTheme === 'terminal');
-    document.body.classList.toggle('theme-graphite', savedTheme === 'graphite');
+    const activeTheme = ['midnight', 'light'].includes(savedTheme) ? savedTheme : 'light';
+    setTheme(activeTheme);
+    document.body.classList.toggle('theme-terminal', activeTheme === 'terminal');
+    document.body.classList.toggle('theme-graphite', activeTheme === 'graphite');
+    document.body.classList.toggle('theme-light', activeTheme === 'light');
 
     return () => window.removeEventListener('scroll', updateActiveSectionOnScroll);
   }, []);
 
   const toggleTheme = () => {
-    const themes = ['midnight', 'terminal', 'graphite'];
+    const themes = ['light', 'midnight'];
     const newTheme = themes[(themes.indexOf(theme) + 1) % themes.length];
     setTheme(newTheme);
     localStorage.setItem('portfolioTheme', newTheme);
     document.body.classList.toggle('theme-terminal', newTheme === 'terminal');
     document.body.classList.toggle('theme-graphite', newTheme === 'graphite');
+    document.body.classList.toggle('theme-light', newTheme === 'light');
   };
 
   const handleContactSubmit = async (e) => {
@@ -406,17 +408,18 @@ export default function Home() {
       <header>
         <div className="header-container">
           <div className="logo">
-            <h1>⚡ Lami Chemeda Kitila</h1>
-            <p className="logo-subtitle">Software Developer <span aria-hidden="true">·</span> AI Engineer</p>
+            <a className="logo-mark" href="#home">&lt;Lami /&gt;</a>
           </div>
           <nav id="navbar">
-            <a href="#home" className="nav-link" data-section="home">🏠 HOME</a>
-            <a href="#about" className="nav-link" data-section="about">👨‍💻 ABOUT</a>
-            <a href="#portfolio" className="nav-link" data-section="portfolio">📁 PORTFOLIO</a>
-            <a href="#resume" className="nav-link" data-section="resume">📄 RESUME</a>
-            <a href="#contact" className="nav-link" data-section="contact">📬 CONTACT</a>
-            <a href="#download" onClick={handleDownloadCV} className="nav-link" style={{ background: 'linear-gradient(95deg, #2563EB, #7C3AED)', color: '#fff', border: 'none', boxShadow: '0 0 12px rgba(124, 58, 237, 0.5)' }}>📥 CV (PDF)</a>
-            <button id="themeToggle" className="nav-link theme-toggle" onClick={toggleTheme} aria-label={`Switch theme from ${theme}`} title="Cycle portfolio themes">◐ {theme.toUpperCase()}</button>
+            <a href="#about" className="nav-link" data-section="about">About</a>
+            <a href="#services" className="nav-link" data-section="services">Services</a>
+            <a href="#skills" className="nav-link" data-section="skills">Skills</a>
+            <a href="#projects" className="nav-link" data-section="projects">Projects</a>
+            <a href="#experience" className="nav-link" data-section="experience">Experience</a>
+            <a href="#certificates" className="nav-link" data-section="certificates">Certificates</a>
+            <a href="#contact" className="nav-link nav-contact" data-section="contact">Contact</a>
+            <button id="themeToggle" className="nav-link theme-toggle" onClick={toggleTheme} aria-label={`Switch theme from ${theme}`} title="Cycle portfolio themes">Theme</button>
+            <a href="#contact" className="nav-link nav-hire" data-section="contact">Hire me</a>
           </nav>
         </div>
       </header>
@@ -424,113 +427,120 @@ export default function Home() {
       <div className="main-grid">
         {/* left profile card (developer vibe) */}
         <aside className="profile-card">
-          <img src="/images/graduate photo.jpg" alt="Lami Chemeda Kitila" />
-          <div className="profile-name">Lami Chemeda Kitila</div>
-          <div className="profile-bio attractive-role" style={{fontSize: '1.1rem'}}>Software Developer &amp; AI Engineer <i style={{color: '#93C5FD'}}>@ OTech</i></div>
-          <div className="profile-tag"><i>Odoo ERP | AI Engineering | Software Development</i></div>
-          <div style={{ marginTop: '1rem', background: 'rgba(16, 185, 129, 0.2)', border: '1px solid #10b981', borderRadius: '8px', padding: '0.6rem', color: '#a7f3d0', fontWeight: '600', fontSize: '0.85rem', boxShadow: '0 4px 12px rgba(16, 185, 129, 0.2)' }}>
-            🟢 Currently building at OTech<br />(Odoo ERP &amp; AI Engineering)
+          <div className="profile-photo-frame">
+            <span className="profile-photo-ring" aria-hidden="true" />
+            <img src="/images/graduate photo.jpg" alt="Lami Chemeda Kitila" />
           </div>
-          <div style={{ marginTop: '1rem', fontSize: '0.85rem', color: '#A5B4FC' }}>
-            <i><span>📍 Ethiopia, Addis Ababa</span> • <span>🎂 24</span></i>
-          </div>
+          <span className="hero-photo-badge hero-photo-badge-work"><i />Currently at OTech</span>
+          <span className="hero-photo-badge hero-photo-badge-focus"><b>ERP</b> · AI engineering</span>
         </aside>
+
+        <div className="portfolio-stats" aria-label="Portfolio highlights">
+          <div className="portfolio-stat"><strong>6+</strong><span>Odoo modules</span></div>
+          <div className="portfolio-stat"><strong>3.86</strong><span>IT degree CGPA</span></div>
+          <div className="portfolio-stat"><strong>20+</strong><span>Technologies</span></div>
+          <div className="portfolio-stat"><strong>3+</strong><span>Udacity certificates</span></div>
+        </div>
 
         {/* right side: sections stacked for scroll spy */}
         <div className="sections-stack">
           {/* HOME SECTION */}
           <section id="home" className="section-card" data-section="home">
-            <h2 className="section-title">✦ Digital Forge ✦</h2>
-            <p className="premium-text">
-              I’m <strong>Lami Chemeda Kitila</strong>, a software developer and AI engineer currently working at OTech. I contribute to Odoo ERP modules for <strong>inventory, sales, procurement, HR, fleet, MRP</strong>, and other business operations. I also build full-stack, web, and mobile projects, including the{' '}
-              <a 
-                href="https://ethiopian-government-online-voting.onrender.com/" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                style={{ color: '#60A5FA', textDecoration: 'underline', fontWeight: '700' }}
-              >
-                Ethiopian Government Online Voting System
-              </a>{' '}
-              (deployed on Render), student registration systems, employee resume analyzers, and cross-platform mobile applications. Explore verified repositories and documentation on my{' '}
-              <a 
-                href="https://github.com/Lami-Chemeda" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                style={{ color: '#C084FC', textDecoration: 'underline', fontWeight: '700' }}
-              >
-                GitHub Profile &amp; README
-              </a>.
-            </p>
-
+            <p className="hero-hello"><span aria-hidden="true" />Currently building at OTech</p>
+            <h2 className="hero-name">Lami Chemeda Kitila</h2>
+            <p className="hero-role">Software Developer &amp; AI Engineer</p>
+            <p className="hero-lead">At OTech, I build Odoo ERP solutions for inventory, sales, procurement, HR, fleet, and MRP. I also develop AI, web, backend, and mobile applications.</p>
             <div className="hero-actions" aria-label="Portfolio shortcuts">
-              <a className="hero-action hero-action-primary" href="#portfolio">Explore my projects <span aria-hidden="true">↗</span></a>
-              <a className="hero-action hero-action-secondary" href="#contact">Get in touch</a>
+              <a className="hero-action hero-action-primary" href="#projects">View my work</a>
+              <a className="hero-action hero-action-secondary" href="#download" onClick={handleDownloadCV}>Download CV</a>
             </div>
-            
-            {/* NEW INTERACTIVE TERMINAL FEATURE */}
-            <DevTerminal />
-
-            <div style={{ margin: '1.5rem 0', padding: '1.5rem', background: 'rgba(30, 41, 59, 0.5)', borderLeft: '4px solid #10b981', borderRadius: '0 12px 12px 0', boxShadow: '0 8px 16px rgba(0,0,0,0.3)' }}>
-              <h3 style={{ color: '#C7D2FE', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.4rem' }}>💼 Software &amp; ERP Focus</h3>
-              <ul style={{ listStyleType: 'none', paddingLeft: 0, color: '#CBD5E1', fontSize: '0.95rem', lineHeight: '1.8' }}>
-                <li style={{ marginBottom: '0.8rem', display: 'flex', gap: '0.8rem', alignItems: 'flex-start' }}><span style={{fontSize:'1.2rem'}}>⚙️</span> <div><strong className="attractive-role">Odoo ERP:</strong> Inventory, sales, procurement, HR, fleet, MRP, and related business modules at OTech.</div></li>
-                <li style={{ marginBottom: '0.8rem', display: 'flex', gap: '0.8rem', alignItems: 'flex-start' }}><span style={{fontSize:'1.2rem'}}>🧠</span> <div><strong className="attractive-role">AI Engineering:</strong> Applying software and AI techniques to practical business problems.</div></li>
-                <li style={{ marginBottom: '0.8rem', display: 'flex', gap: '0.8rem', alignItems: 'flex-start' }}><span style={{fontSize:'1.2rem'}}>🌐</span> <div><strong className="attractive-role">Full-Stack Platforms:</strong> Web, backend, database, and mobile application development.</div></li>
-                <li style={{ display: 'flex', gap: '0.8rem', alignItems: 'flex-start' }}><span style={{fontSize:'1.2rem'}}>🤝</span> <div><strong className="attractive-role">Collaborative Delivery:</strong> Building useful software around real workflows and user needs.</div></li>
-              </ul>
+            <div className="hero-socials" aria-label="Social links">
+              <a href="https://github.com/Lami-Chemeda" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://ethiopian-government-online-voting.onrender.com/" target="_blank" rel="noopener noreferrer">Live voting system</a>
+              <a href="https://www.linkedin.com/in/lami-chemeda" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://t.me/akkakeefanjiraadhedhuga" target="_blank" rel="noopener noreferrer">Telegram</a>
+              <a href="mailto:lami28807@gmail.com">Email</a>
             </div>
+          </section>
 
+          <section id="services" className="section-card full-section" data-section="services">
+            <span className="section-kicker">Services</span>
+            <h2 className="section-title">What I work on</h2>
+            <p className="section-intro">Software work across business operations, AI, and full-stack applications.</p>
+            <div className="focus-grid service-grid">
+              <article className="focus-item"><span aria-hidden="true">⚙️</span><div><h3>Odoo ERP</h3><p>Inventory, sales, procurement, HR, fleet, and MRP workflows at OTech.</p></div></article>
+              <article className="focus-item"><span aria-hidden="true">🧠</span><div><h3>AI engineering</h3><p>Applying software and AI techniques to practical business problems.</p></div></article>
+              <article className="focus-item"><span aria-hidden="true">🌐</span><div><h3>Web and mobile apps</h3><p>Full-stack, backend, database, and cross-platform mobile development.</p></div></article>
+              <article className="focus-item"><span aria-hidden="true">🔌</span><div><h3>Backend and APIs</h3><p>REST APIs and backend services using Node.js, ASP.NET Core, and Django.</p></div></article>
+              <article className="focus-item"><span aria-hidden="true">🗄️</span><div><h3>Databases</h3><p>Working with MySQL, PostgreSQL, MongoDB, and SQL Server.</p></div></article>
+              <article className="focus-item"><span aria-hidden="true">🛠️</span><div><h3>Consulting and fixes</h3><p>Freelance consulting and bug fixing for web, mobile, and ERP projects.</p></div></article>
+            </div>
+            <div className="terminal-showcase"><h3>Interactive developer terminal</h3><DevTerminal /></div>
           </section>
 
           {/* ABOUT SECTION */}
           <section id="about" className="section-card" data-section="about">
-            <h2 className="section-title">📌 About the dev</h2>
-            <p className="premium-text">I’m Lami Chemeda Kitila, a Software Developer and AI Engineer at OTech. My current work includes Odoo ERP modules for inventory, sales, procurement, HR, fleet, MRP, and other business operations.</p>
-          <div className="info-grid">
+            <span className="section-kicker">About</span>
+            <h2 className="section-title">About me</h2>
+            <div className="about-copy">
+              <p className="premium-text">I’m Lami Chemeda Kitila, a software developer and AI engineer at OTech in Addis Ababa. I work on Odoo ERP modules for inventory, sales, procurement, HR, fleet, MRP, and other business operations.</p>
+              <p className="premium-text">I also build full-stack web and mobile projects, including the Ethiopian Government Online Voting System, student registration systems, an employee résumé analyzer, and cross-platform mobile apps. I enjoy building useful software around real workflows and user needs.</p>
+              <a className="hero-action hero-action-primary about-cta" href="#contact">Let’s talk</a>
+            </div>
+            <div className="info-grid">
               <div className="info-card">
                 <div className="info-label">Name</div>
                 <div className="info-value">Lami Chemeda Kitila</div>
               </div>
               <div className="info-card">
-                <div className="info-label">Department</div>
-                <div className="info-value">Information Technology</div>
+                <div className="info-label">Location</div>
+                <div className="info-value">Addis Ababa, Ethiopia</div>
+              </div>
+              <div className="info-card">
+                <div className="info-label">Role</div>
+                <div className="info-value">Software Developer &amp; AI Engineer, OTech</div>
+              </div>
+              <div className="info-card">
+                <div className="info-label">Education</div>
+                <div className="info-value">BSc in Information Technology, MAU University</div>
               </div>
               <div className="info-card">
                 <div className="info-label">CGPA</div>
-                <div className="info-value" style={{color: '#34d399'}}>3.86</div>
+                <div className="info-value">3.86</div>
               </div>
               <div className="info-card">
-                <div className="info-label">Exit Exam</div>
-                <div className="info-value">68/100</div>
-              </div>
-              <div className="info-card">
-                <div className="info-label">Location</div>
-                <div className="info-value">Ethiopia, Addis Ababa</div>
-              </div>
-              <div className="info-card">
-                <div className="info-label">Current Role</div>
-              <div className="info-value" style={{color: '#93C5FD'}}>Software Developer &amp; AI Engineer @ OTech</div>
-              </div>
-              <div className="info-card">
-              <div className="info-label">Current ERP Focus</div>
-              <div className="info-value">Inventory · Sales · Procurement · HR · Fleet · MRP</div>
+                <div className="info-label">Exit exam</div>
+                <div className="info-value">68 / 100</div>
               </div>
             </div>
-            <h3 className="portfolio-subheading">⚙️ Technologies &amp; Tools</h3>
+          </section>
+
+          <section id="skills" className="section-card full-section" data-section="skills">
+            <span className="section-kicker">Skills</span>
+            <h2 className="section-title">Technologies and tools</h2>
+            <p className="section-intro">Programming languages, frameworks, platforms, and databases from my portfolio.</p>
+            <div className="tech-marquee" role="group" aria-label="Technologies used in Lami’s work">
+              <div className="tech-marquee-track">
+                {[0, 1].map((set) => <div className="tech-marquee-group" key={set} aria-hidden={set === 1 ? 'true' : undefined}>
+                  {['Odoo ERP', 'Python', 'JavaScript', 'C#', 'ASP.NET Core', 'Node.js', 'React Native', 'Django', 'MySQL', 'PostgreSQL', 'MongoDB', 'REST APIs'].map((technology) => <span className="tech-marquee-item" key={`${set}-${technology}`}>{technology}</span>)}
+                </div>)}
+              </div>
+            </div>
             <div className="technology-groups">
-              <div className="technology-group"><h4>Languages</h4><div className="technology-list">{['Python', 'JavaScript', 'C#', 'Java', 'C++', 'PHP', 'SQL'].map(item => <span key={item}>{item}</span>)}</div></div>
+              <div className="technology-group"><h4>Programming Languages</h4><div className="technology-list">{['Python', 'JavaScript', 'C#', 'Java', 'C++', 'PHP', 'SQL'].map(item => <span key={item}>{item}</span>)}</div></div>
               <div className="technology-group"><h4>Backend &amp; ERP</h4><div className="technology-list">{['Odoo', 'ASP.NET Core', 'Node.js', 'Express.js', 'Django', 'REST APIs'].map(item => <span key={item}>{item}</span>)}</div></div>
               <div className="technology-group"><h4>Frontend &amp; Mobile</h4><div className="technology-list">{['React', 'React Native', 'HTML', 'CSS', 'Tailwind CSS'].map(item => <span key={item}>{item}</span>)}</div></div>
               <div className="technology-group"><h4>Databases</h4><div className="technology-list">{['MySQL', 'PostgreSQL', 'MongoDB', 'SQL Server'].map(item => <span key={item}>{item}</span>)}</div></div>
               <div className="technology-group"><h4>Areas of work</h4><div className="technology-list">{['AI Engineering', 'Backend & APIs', 'Business Systems', 'Data & Databases'].map(item => <span key={item}>{item}</span>)}</div></div>
             </div>
-            <em>🏅 International certifications: Udacity (Programming, Data Analysis, Android Dev)</em>
+            <p className="section-footnote">Udacity certificates: Programming, Data Analysis, and Android Development.</p>
           </section>
 
           {/* PORTFOLIO SECTION WITH SMART CATEGORY FILTERS */}
-          <section id="portfolio" className="section-card" data-section="portfolio">
-            <h2 className="section-title">📂 Live Projects & Case Studies</h2>
-            <p className="premium-text" style={{ marginBottom: '1rem' }}><i>Real-world solutions — from government voting platforms to fintech mobile tools.</i></p>
+          <section id="projects" className="section-card full-section" data-section="projects">
+            <span className="section-kicker">Portfolio</span>
+            <h2 className="section-title">Featured projects</h2>
+            <p className="section-intro">A selection of web, mobile, AI, and enterprise projects from my portfolio.</p>
 
             <div className="project-directory">
               <div className="directory-heading"><h3>Project directory</h3><span>{PROJECT_DIRECTORY.length} projects</span></div>
@@ -546,19 +556,16 @@ export default function Home() {
             </div>
             
             {/* Filter Tabs */}
-            <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
+            <div className="project-filters" role="group" aria-label="Filter projects by category">
               {['All', 'Enterprise & Gov', 'Mobile Apps', 'Web Platforms'].map((cat) => (
                 <button
                   key={cat}
+                  type="button"
                   onClick={() => setFilterCategory(cat)}
-                  style={{
-                    background: filterCategory === cat ? 'linear-gradient(95deg, #2563EB, #7C3AED)' : '#1E293B',
-                    color: '#fff', border: filterCategory === cat ? '1px solid #C084FC' : '1px solid #334155',
-                    padding: '0.4rem 1rem', borderRadius: '30px', fontSize: '0.8rem', fontWeight: '600',
-                    cursor: 'pointer', transition: '0.2s', boxShadow: filterCategory === cat ? '0 0 12px rgba(124, 58, 237, 0.4)' : 'none'
-                  }}
+                  className={`project-filter${filterCategory === cat ? ' is-active' : ''}`}
+                  aria-pressed={filterCategory === cat}
                 >
-                  {cat === 'All' ? '🌐 All Works' : `⚡ ${cat}`}
+                  {cat === 'All' ? 'All' : cat === 'Enterprise & Gov' ? 'Enterprise' : cat === 'Mobile Apps' ? 'Mobile' : 'Web'}
                 </button>
               ))}
             </div>
@@ -568,8 +575,8 @@ export default function Home() {
               {filteredProjects.map((p) => (
                 <div key={p.id} className="project-card" onClick={() => setSelectedProject(p)} style={{ cursor: 'pointer' }}>
                   <img src={p.img} alt={p.title} />
-                  <div className="project-description"><strong style={{fontSize: '1.05rem', color: '#EDF2FF'}}>{p.title}</strong></div>
-                  <span style={{ fontSize: '0.75rem', color: '#93C5FD', display: 'block', margin: '4px 0' }}>[{p.category}]</span>
+                  <div className="project-description"><strong>{p.title}</strong></div>
+                  <span className="project-category">{p.category}</span>
                   <div className="project-description-text">{p.problem.substring(0, 100)}...</div>
                   {p.demoUrl && (
                     <div style={{ marginTop: '0.5rem', marginBottom: '0.5rem' }}>
@@ -593,25 +600,27 @@ export default function Home() {
                           boxShadow: '0 2px 8px rgba(16, 185, 129, 0.2)'
                         }}
                       >
-                        🚀 Live: {p.demoUrl.replace('https://', '').replace(/\/$/, '')} ↗
+                        Live Demo ↗
                       </a>
                     </div>
                   )}
                   <div className="tech-stack-row">
                     {p.tech.slice(0, 4).map(t => <span key={t} className="tech-badge">{t}</span>)}
                   </div>
-                  <span className="project-link" style={{marginTop: 'auto'}}>📖 Case Study →</span>
+                  <span className="project-link" style={{marginTop: 'auto'}}>View Case Study →</span>
                 </div>
               ))}
             </div>
           </section>
 
           {/* RESUME SECTION */}
-          <section id="resume" className="section-card" data-section="resume">
-            <h2 className="section-title">📜 Résumé / Credentials</h2>
+          <section id="experience" className="section-card full-section" data-section="experience">
+            <span className="section-kicker">Resume</span>
+            <h2 className="section-title">Experience and education</h2>
             
-            <div style={{ marginBottom: '1.5rem' }}>
-              <p style={{ marginBottom: '0.8rem' }}><span className="highlight-text">💼 Professional Experience:</span></p>
+            <div className="resume-columns">
+              <div className="resume-work">
+              <h3>Work experience</h3>
               <ul style={{ listStyleType: 'none', paddingLeft: '1rem', borderLeft: '2px solid #3B82F6', marginLeft: '0.5rem' }}>
                 <li className="experience-item" style={{ marginBottom: '1.2rem', position: 'relative' }}>
                   <span style={{ position: 'absolute', left: '-2.38rem', top: '1.3rem', width: '12px', height: '12px', background: '#60A5FA', borderRadius: '50%', boxShadow: '0 0 10px #60A5FA' }}></span>
@@ -627,21 +636,35 @@ export default function Home() {
                   <span className="premium-text" style={{ fontSize: '0.9rem' }}>Active participant in university-level project development, coding bootcamps, and engineering initiatives.</span>
                 </li>
               </ul>
-            </div>
+              </div>
 
+              <div className="resume-education">
+            <h3>Education</h3>
             <p><span className="highlight-text">🎓 Education:</span> BSc in Information Technology, MAU University</p>
-            <p><span className="highlight-text">🧠 Core Stack:</span> Java, JavaScript, React Native, Node.js, ASP.NET, PHP, Python, MySQL</p>
-            <p><span className="highlight-text">📜 Certifications:</span> Programming Fundamentals • Data Analysis • Android Dev (Udacity)</p>
-            <div className="project-grid">
-              <div className="project-card"><img src="/images/Screenshot 2025-02-12 085712.png" alt="Udacity Android Developer certificate" /><div className="project-description">Android Developer</div><span className="project-link">Udacity certificate</span></div>
-              <div className="project-card"><img src="/images/Screenshot 2025-02-12 085754.png" alt="Udacity Programming certificate" /><div className="project-description">Programming</div><span className="project-link">Udacity certificate</span></div>
-              <div className="project-card"><img src="/images/Screenshot 2025-02-12 085734.png" alt="Udacity Data Analysis certificate" /><div className="project-description">Data Analysis</div><span className="project-link">Udacity certificate</span></div>
+            <p><span className="highlight-text">📊 CGPA:</span> 3.86</p>
+            <p><span className="highlight-text">📝 Exit exam:</span> 68 / 100</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="certificates" className="section-card full-section" data-section="certificates">
+            <span className="section-kicker">Certificates</span>
+            <h2 className="section-title">Udacity Certificates</h2>
+            <p className="section-intro">Certificates in Android development, programming, and data analysis.</p>
+            <div className="certificate-grid">
+              <figure className="certificate-card"><img src="/images/Screenshot 2025-02-12 085712.png" alt="Udacity Android Developer certificate" loading="lazy" /><figcaption><strong>Android Developer</strong><span>Udacity Certificate</span></figcaption></figure>
+              <figure className="certificate-card"><img src="/images/Screenshot 2025-02-12 085754.png" alt="Udacity Programming certificate" loading="lazy" /><figcaption><strong>Programming</strong><span>Udacity Certificate</span></figcaption></figure>
+              <figure className="certificate-card"><img src="/images/Screenshot 2025-02-12 085734.png" alt="Udacity Data Analysis certificate" loading="lazy" /><figcaption><strong>Data Analysis</strong><span>Udacity Certificate</span></figcaption></figure>
             </div>
           </section>
 
           {/* CONTACT SECTION WITH SMART FREELANCE INPUTS */}
           <section id="contact" className="section-card" data-section="contact">
-            <h2 className="section-title">📡 Let’s connect</h2>
+            <span className="section-kicker">Contact</span>
+            <h2 className="section-title">Let’s work together</h2>
+            <p className="section-intro">Have a project or collaboration in mind? Send me a message.</p>
+            <div className="contact-layout">
+              <div className="contact-details">
             <p className="premium-text"><span className="highlight-text">📞 Phone:</span> +251 920939012 / +251 983664549 &nbsp;|&nbsp; <span className="highlight-text">📧 Email:</span> lami28807@gmail.com</p>
             <p className="premium-text"><span className="highlight-text">💬 Telegram:</span> @akkakeefanjiraadhedhuga</p>
             <div className="social-links">
@@ -650,7 +673,9 @@ export default function Home() {
               <a href="https://ethiopian-government-online-voting.onrender.com/" target="_blank" rel="noopener noreferrer">🗳️ Ethiopian Online Voting (Live)</a>
               <a href="https://lami-chemeda-github-io-75n7.vercel.app" target="_blank" rel="noopener noreferrer">🔗 Portfolio Website</a>
             </div>
-            <h3 style={{ margin: '1.2rem 0 0.5rem 0' }}>✍️ Start a Project / Send Message</h3>
+              </div>
+              <div className="contact-form-panel">
+            <h3>Start a project or send a message</h3>
             <form className="contact-form" onSubmit={handleContactSubmit}>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
                 <input type="text" id="name" name="name" placeholder="Your Full Name" required />
@@ -683,10 +708,13 @@ export default function Home() {
               <button type="submit" style={{ fontSize: '1rem', padding: '1rem' }}>🚀 Send Project Request & Hire</button>
             </form>
             {successMsg && <p style={{ color: '#4ade80', marginTop: '1rem', fontWeight: 'bold', padding: '0.8rem', background: 'rgba(22, 101, 52, 0.3)', borderRadius: '8px', border: '1px solid #16a34a' }}>✓ Project request delivered successfully! I will contact you shortly.</p>}
+              </div>
+            </div>
           </section>
 
           {/* VISITOR ANALYTICS SECTION */}
           <section id="analytics" className="section-card" data-section="analytics" style={{ textAlign: 'center' }}>
+            <span className="section-kicker">PORTFOLIO ACTIVITY</span>
             <h2 className="section-title" style={{ border: 'none', padding: 0, display: 'inline-block' }}>🌍 Global Reach & Analytics</h2>
             <p style={{ marginBottom: '1.5rem', color: '#CBD5E1', fontSize: '0.9rem' }}>Live tracking of visitors checking out my portfolio from around the world.</p>
             
@@ -699,7 +727,7 @@ export default function Home() {
       </div>
 
       <footer>
-        <p>© {new Date().getFullYear()} Lami Chemeda Kitila — Software Developer &amp; AI Engineer @ OTech</p>
+        <p>© 2026 Lami Chemeda Kitila — Software Developer &amp; AI Engineer @ OTech</p>
       </footer>
       <PortfolioChatbot />
     </>
