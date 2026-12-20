@@ -436,10 +436,10 @@ export default function Home() {
         </aside>
 
         <div className="portfolio-stats" aria-label="Portfolio highlights">
-          <div className="portfolio-stat"><strong>6+</strong><span>Odoo modules</span></div>
+          <div className="portfolio-stat"><strong>8+</strong><span>Odoo modules</span></div>
           <div className="portfolio-stat"><strong>3.86</strong><span>IT degree CGPA</span></div>
           <div className="portfolio-stat"><strong>20+</strong><span>Technologies</span></div>
-          <div className="portfolio-stat"><strong>3+</strong><span>Udacity certificates</span></div>
+          <div className="portfolio-stat"><strong>6+</strong><span>Projects</span></div>
         </div>
 
         {/* right side: sections stacked for scroll spy */}
@@ -449,7 +449,7 @@ export default function Home() {
             <p className="hero-hello"><span aria-hidden="true" />Currently building at OTech</p>
             <h2 className="hero-name">Lami Chemeda Kitila</h2>
             <p className="hero-role">Software Developer &amp; AI Engineer</p>
-            <p className="hero-lead">At OTech, I build Odoo ERP solutions for inventory, sales, procurement, HR, fleet, and MRP. I also develop AI, web, backend, and mobile applications.</p>
+            <p className="hero-lead">At OTech, I build Odoo ERP solutions for inventory, sales, procurement, HR, fleet, and MRP, Maintenace and Quality. I also develop AI, web, backend, and mobile applications.</p>
             <div className="hero-actions" aria-label="Portfolio shortcuts">
               <a className="hero-action hero-action-primary" href="#projects">View my work</a>
               <a className="hero-action hero-action-secondary" href="#download" onClick={handleDownloadCV}>Download CV</a>
@@ -468,7 +468,7 @@ export default function Home() {
             <h2 className="section-title">What I work on</h2>
             <p className="section-intro">Software work across business operations, AI, and full-stack applications.</p>
             <div className="focus-grid service-grid">
-              <article className="focus-item"><span aria-hidden="true">⚙️</span><div><h3>Odoo ERP</h3><p>Inventory, sales, procurement, HR, fleet, and MRP workflows at OTech.</p></div></article>
+              <article className="focus-item"><span aria-hidden="true">⚙️</span><div><h3>Odoo ERP</h3><p>Inventory, sales, procurement, HR,  Maintenace, Quality, fleet, and MRP workflows at OTech.</p></div></article>
               <article className="focus-item"><span aria-hidden="true">🧠</span><div><h3>AI engineering</h3><p>Applying software and AI techniques to practical business problems.</p></div></article>
               <article className="focus-item"><span aria-hidden="true">🌐</span><div><h3>Web and mobile apps</h3><p>Full-stack, backend, database, and cross-platform mobile development.</p></div></article>
               <article className="focus-item"><span aria-hidden="true">🔌</span><div><h3>Backend and APIs</h3><p>REST APIs and backend services using Node.js, ASP.NET Core, and Django.</p></div></article>
