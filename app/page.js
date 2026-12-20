@@ -408,7 +408,11 @@ export default function Home() {
       <header>
         <div className="header-container">
           <div className="logo">
-            <a className="logo-mark" href="#home">&lt;Lami /&gt;</a>
+            <a className="logo-mark name-animation" href="#home" aria-label="Lami Chemeda Kitila - Home">
+              <span className="name-animation-text">
+                <strong>Lami Chemeda Kitila</strong>
+              </span>
+            </a>
           </div>
           <nav id="navbar">
             <a href="#about" className="nav-link" data-section="about">About</a>
