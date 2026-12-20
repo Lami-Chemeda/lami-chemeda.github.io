@@ -232,7 +232,7 @@ function getPortfolioAnswer(question) {
     return 'The portfolio includes a global visitor map and says detailed backend analytics are monitored through Google Analytics.';
   }
   if (/\b(theme|color|design|responsive|mobile view|phone)\b/.test(query)) {
-    return 'The portfolio supports desktop and mobile layouts and has two themes: Light and Midnight. Use the theme control in the top navigation to switch between them.';
+    return 'The portfolio supports desktop and mobile layouts and has three themes: Light, Midnight, and Dark. Use the theme control in the top navigation to cycle between them.';
   }
   return 'I couldn’t match that question to a detail in the portfolio. Try asking about a project, OTech/Odoo work, technologies, education, certificates, experience, or contact details.';
 }
@@ -321,7 +321,7 @@ export default function Home() {
 
     // 3. Restore the selected portfolio theme.
     const savedTheme = localStorage.getItem('portfolioTheme');
-    const activeTheme = ['midnight', 'light'].includes(savedTheme) ? savedTheme : 'light';
+    const activeTheme = ['midnight', 'light', 'terminal'].includes(savedTheme) ? savedTheme : 'light';
     setTheme(activeTheme);
     document.body.classList.toggle('theme-terminal', activeTheme === 'terminal');
     document.body.classList.toggle('theme-graphite', activeTheme === 'graphite');
@@ -331,7 +331,7 @@ export default function Home() {
   }, []);
 
   const toggleTheme = () => {
-    const themes = ['light', 'midnight'];
+    const themes = ['light', 'midnight', 'terminal'];
     const newTheme = themes[(themes.indexOf(theme) + 1) % themes.length];
     setTheme(newTheme);
     localStorage.setItem('portfolioTheme', newTheme);
@@ -418,7 +418,7 @@ export default function Home() {
             <a href="#experience" className="nav-link" data-section="experience">Experience</a>
             <a href="#certificates" className="nav-link" data-section="certificates">Certificates</a>
             <a href="#contact" className="nav-link nav-contact" data-section="contact">Contact</a>
-            <button id="themeToggle" className="nav-link theme-toggle" onClick={toggleTheme} aria-label={`Switch theme from ${theme}`} title="Cycle portfolio themes">Theme</button>
+            <button id="themeToggle" className="nav-link theme-toggle" onClick={toggleTheme} aria-label={`Switch theme from ${theme === 'terminal' ? 'dark' : theme}`} title="Cycle Light, Midnight, and Dark themes">Theme</button>
             <a href="#contact" className="nav-link nav-hire" data-section="contact">Hire me</a>
           </nav>
         </div>
@@ -439,7 +439,7 @@ export default function Home() {
           <div className="portfolio-stat"><strong>8+</strong><span>Odoo modules</span></div>
           <div className="portfolio-stat"><strong>3.86</strong><span>IT degree CGPA</span></div>
           <div className="portfolio-stat"><strong>20+</strong><span>Technologies</span></div>
-          <div className="portfolio-stat"><strong>6+</strong><span>Projects</span></div>
+          <div className="portfolio-stat"><strong>7+</strong><span>Projects</span></div>
         </div>
 
         {/* right side: sections stacked for scroll spy */}
